@@ -31,10 +31,24 @@ uv pip install -e ".[dev]"
 ## 起動
 
 ```bash
-# 1. VLM（Player B）— Player B を使わないなら省略可
-./scripts/start_vlm.sh --daemon
+./start_all.sh          # llama-server + ゲームサーバ + Chrome
+./stop_all.sh           # まとめて停止
+```
 
-# 2. ゲームサーバ
+tmux セッション `aireversi` に2つのウィンドウ（`vlm` = llama-server、
+`serve` = ゲームサーバ）を作る。ログは `tmux attach -t aireversi` で見られる
+（`Ctrl-b 0` / `Ctrl-b 1` で切り替え、`Ctrl-b d` で戻る）。
+
+| オプション | 用途 |
+|---|---|
+| `--no-vlm` | Player B を使わない（llama-server を起動しない） |
+| `--no-browser` | Chrome を開かない |
+| `--port 8100` | ゲームサーバのポートを変える |
+
+個別に起動する場合:
+
+```bash
+./scripts/start_vlm.sh --daemon    # VLM（Player B）— 使わないなら省略可
 .venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 8000
 ```
 

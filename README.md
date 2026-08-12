@@ -32,10 +32,24 @@ uv pip install -e ".[dev]"
 ## Running
 
 ```bash
-# 1. the VLM (Player B) — skip if you are not using Player B
-./scripts/start_vlm.sh --daemon
+./start_all.sh          # llama-server + game server + Chrome
+./stop_all.sh           # stop everything
+```
 
-# 2. the game server
+This creates a tmux session named `aireversi` with two windows (`vlm` for
+llama-server, `serve` for the game server). Watch the logs with
+`tmux attach -t aireversi` (`Ctrl-b 0` / `Ctrl-b 1` to switch, `Ctrl-b d` to detach).
+
+| Option | Effect |
+|---|---|
+| `--no-vlm` | Do not start llama-server (no Player B) |
+| `--no-browser` | Do not open Chrome |
+| `--port 8100` | Change the game server's port |
+
+To start the pieces yourself:
+
+```bash
+./scripts/start_vlm.sh --daemon    # the VLM (Player B) — skip if unused
 .venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 8000
 ```
 

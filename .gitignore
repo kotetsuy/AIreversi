@@ -5,5 +5,7 @@ __pycache__/
 *.egg-info/
 logs/
 
-# Claude Code のローカル設定（環境依存の絶対パスが入るため共有しない）
-.claude/settings.local.json
+# Claude Code のローカル設定（環境依存の絶対パスが入るため共有しない）。
+# 保存時に settings.local.json.tmp.<pid>.<hash> という一時ファイルが一瞬できるので、
+# それも含めて除外する（git add のタイミング次第で拾ってしまう）。
+.claude/settings.local.json*
