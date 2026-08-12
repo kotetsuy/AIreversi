@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIreversi — Reversi VLM対戦システム</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>AIreversi</h1>
+  <p class="subtitle">Player A（探索AI） vs Player B（VLM・盤面はスクリーンショットのみ）</p>
+</header>
+
+<main>
+  <!-- #board-capture が Phase 3 で Playwright の element.screenshot() 対象になる領域。
+       VLM が座標を読めるよう、盤面と一緒に A-H / 1-8 のラベルまで含める。 -->
+  <div id="board-capture">
+    <svg id="board" viewBox="0 0 568 568" role="img" aria-label="リバーシ盤面">
+      <g id="layer-bg"></g>
+      <g id="layer-labels"></g>
+      <g id="layer-grid"></g>
+      <g id="layer-hints"></g>
+      <g id="layer-stones"></g>
+      <!-- マス内座標ラベル（?cells=1）。石より上に描いて必ず読めるようにする。 -->
+      <g id="layer-cell-labels"></g>
+      <g id="layer-marker"></g>
+      <g id="layer-hit"></g>
+    </svg>
+  </div>
+
+  <aside id="panel">
+    <section class="card" id="score">
+      <div class="score-row" data-color="black">
+        <span class="stone-chip black"></span>
+        <span class="score-label">黒<em id="black-name">-</em></span>
+        <span class="score-count" id="black-count">2</span>
+      </div>
+      <div class="score-row" data-color="white">
+        <span class="stone-chip white"></span>
+        <span class="score-label">白<em id="white-name">-</em></span>
+        <span class="score-count" id="white-count">2</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="status">接続中…</div>
+      <div id="notice"></div>
+    </section>
+
+    <section class="card">
+      <label class="field">
+        <span>対局モード</span>
+        <select id="mode">
+          <option value="ai_vs_vlm">Player A（黒） vs Player B・VLM（白）</option>
+          <option value="vlm_vs_ai">Player B・VLM（黒） vs Player A（白）</option>
+          <option value="human_vs_vlm">人間（黒） vs Player B・VLM（白）</option>
+          <option value="human_vs_ai">人間（黒） vs Player A（白）</option>
+          <option value="ai_vs_human">Player A（黒） vs 人間（白）</option>
+          <option value="ai_vs_ai">Player A vs Player A</option>
+          <option value="human_vs_human">人間 vs 人間</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Player A の強さ</span>
+        <input type="range" id="level" min="1" max="5" step="1" value="2">
+        <em id="level-name" class="level-name">中級者</em>
+      </label>
+      <button id="new-game">対局開始</button>
+      <p class="hint-note" id="lock-note" hidden>※ 強さは対局開始前のみ変更できます</p>
+      <label class="check">
+        <input type="checkbox" id="wait" checked>
+        <span>ウエイト（Player A の着手を1秒待つ）</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="disclose">
+        <span>合法手を Player B に伝える</span>
+      </label>
+      <p class="hint-note">※ ON にすると VLM は「盤面を読む」代わりに「候補から選ぶ」ことになる
+        （仕様 4.3 の前提を外すモード）</p>
+      <label class="check">
+        <input type="checkbox" id="hints" checked>
+        <span>合法手を表示</span>
+      </label>
+      <p class="hint-note">※ 人間用の表示。Player B が見る画像に印が付くかどうかは、
+        この設定ではなく上のトグルで決まる</p>
+    </section>
+
+    <section class="card">
+      <h2>棋譜</h2>
+      <ol id="log"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Player A の思考</h2>
+      <div id="search-info">—</div>
+    </section>
+
+    <section class="card">
+      <h2>Player B（VLM）の応答</h2>
+      <div id="vlm-info">—</div>
+    </section>
+  </aside>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

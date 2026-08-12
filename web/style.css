@@ -1,0 +1,152 @@
+:root {
+  --bg: #141a17;
+  --panel: #1e2724;
+  --panel-line: #33413c;
+  --text: #e8efec;
+  --muted: #9bafa8;
+  --accent: #4ade80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Noto Sans JP", sans-serif;
+}
+
+header { margin-bottom: 16px; }
+h1 { margin: 0; font-size: 22px; letter-spacing: 0.02em; }
+.subtitle { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+main {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Playwright の element screenshot 対象。背景を不透明にして余白を確保する
+   （仕様 8: 見切れ・低コントラストによる VLM の誤読を防ぐ）。 */
+#board-capture {
+  background: #12332a;
+  padding: 12px;
+  border-radius: 8px;
+  line-height: 0;
+}
+
+#board {
+  width: min(568px, 90vw);
+  height: auto;
+  display: block;
+}
+
+.cell-hit { fill: transparent; }
+.cell-hit.playable { cursor: pointer; }
+
+#panel {
+  flex: 1 1 280px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.score-row + .score-row { margin-top: 4px; }
+.score-row.active { background: #2b3b35; box-shadow: inset 0 0 0 1px var(--accent); }
+
+.stone-chip {
+  width: 22px; height: 22px; border-radius: 50%;
+  flex: 0 0 auto;
+}
+.stone-chip.black { background: #0a0a0a; border: 2px solid #6b7d77; }
+.stone-chip.white { background: #fdfdfd; border: 2px solid #6b7d77; }
+
+.score-label { flex: 1; font-size: 14px; }
+.score-label em { color: var(--muted); font-style: normal; font-size: 12px; margin-left: 6px; }
+.score-count { font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+#status { font-size: 15px; }
+#notice { margin-top: 6px; font-size: 13px; color: var(--accent); min-height: 18px; }
+#notice.error { color: #f87171; }
+
+.field { display: block; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
+.field > span { display: block; margin-bottom: 4px; }
+.field em { color: var(--text); font-style: normal; }
+select, input[type="range"] { width: 100%; }
+select {
+  background: #16201d; color: var(--text);
+  border: 1px solid var(--panel-line); border-radius: 6px; padding: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 9px;
+  background: var(--accent);
+  color: #10241a;
+  border: 0; border-radius: 6px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+
+.level-name {
+  display: block;
+  margin-top: 10px;
+  color: var(--text);
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field.locked { opacity: 0.5; }
+
+#search-info {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+#search-info .exact { color: var(--accent); }
+
+#vlm-info {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  word-break: break-all;
+}
+#vlm-info .vlm-ok { color: var(--accent); font-size: 13px; }
+#vlm-info .vlm-fallback { color: #fbbf24; font-size: 13px; }
+#vlm-info .vlm-attempt { padding-left: 8px; }
+
+.check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; }
+.check input { width: auto; }
+.hint-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+#log {
+  margin: 0; padding-left: 22px;
+  max-height: 220px; overflow-y: auto;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+#log li { padding: 1px 0; }
+#log li.black-move { color: var(--text); }
+#log .pass { color: #fbbf24; margin-left: 6px; }
