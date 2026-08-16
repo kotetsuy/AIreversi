@@ -35,9 +35,15 @@ done
 unset HSA_OVERRIDE_GFX_VERSION
 export ROCM_PATH=/opt/rocm HIP_VISIBLE_DEVICES=0
 
+# --parallel 1 は必須。既定の n_slots=4 / kv_unified=true だと、マルチモーダル
+# 要求の出力が静かに壊れ、モデルが JSON ではない文字列を返すようになる
+# （初回パース成功率が 100% → 12〜25% まで落ちる）。単一スロットにすると
+# kv_unified=false になり、記事に記録した 100% が再現する。
+# これは 5.1 の「空応答固定」とは別の現象で、あちらは --parallel 1 では
+# 復旧しない（TECHNICALJ.md 5.1）。混同しないこと。
 cmd=("$LLAMA_BIN" -m "$VLM_MODEL" --mmproj "$VLM_MMPROJ"
      -c "$CTX" -ngl 99 --port "$PORT" --host 127.0.0.1
-     --reasoning off)
+     --reasoning off --parallel 1)
 
 stop_existing() {
     # 既に動いている llama-server を止める。空応答固定からの復旧はプロセス再起動

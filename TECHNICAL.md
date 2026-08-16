@@ -303,6 +303,12 @@ or not, chat or raw `/completion`. None of these helped:
 - `POST /slots/{id}?action=erase` (even started with `--slot-save-path`)
 - sending a different image, or `--parallel 1` for a single slot
 
+> Note: `--parallel 1` is listed as ineffective here only **as a way to recover a
+> server that is already stuck** in the empty-response state. It does have a
+> separate, measured effect on output corruption during normal operation, so
+> `scripts/start_vlm.sh` always passes it (see README.md, "Known issues with the
+> VLM", item 2).
+
 **Reproduction** (deterministic):
 
 ```
