@@ -189,15 +189,29 @@ Reproduction steps and the full analysis are in
 
 1. **One long prompt puts llama-server into a state where every later response is
    empty.** Only restarting the process recovers it (`cache_prompt: false`,
-   erasing slots and `--parallel 1` all fail). Prompts are therefore pinned to
-   short Japanese, and the client restarts the server automatically when it
-   detects the state — which can happen ten times in a single game.
-2. **`--reasoning off` is required**; leave `--reasoning-format` at its default.
-3. **JSON-schema `response_format` does not work** (`Failed to initialize
+   erasing slots and `--parallel 1` all fail *as a way out of this state*).
+   Prompts are therefore pinned to short Japanese, and the client restarts the
+   server automatically when it detects the state — which can happen ten times in
+   a single game.
+2. **`--parallel 1` is required** — a different problem from 1. With the default
+   `n_slots=4` / `kv_unified=true`, multimodal output is silently corrupted and
+   the model starts returning non-JSON text: the first-shot parse rate drops from
+   100% to 12–25%. A single slot does not reproduce it. Measured over 8 positions
+   × 3 runs:
+
+   | Setting | Adopted | First-shot parse | Format errors |
+   |---|---|---|---|
+   | default (`n_slots=4`) | 38% / 0% / 0% | 75% / 12% / 25% | 14 / 22 / 17 |
+   | `--parallel 1` | 38% / 25% / 62% | 50% / 100% / 100% | 12 / 1 / 1 |
+
+   The same bug was hit while evaluating Muse Glimmer 30B in multimodal mode
+   (llama.cpp 10364 / HIP). Not yet reported upstream.
+3. **`--reasoning off` is required**; leave `--reasoning-format` at its default.
+4. **JSON-schema `response_format` does not work** (`Failed to initialize
    samplers`). Schema-less `{"type": "json_object"}` does.
-4. **Retries are pointless unless the temperature is raised** — at a fixed
+5. **Retries are pointless unless the temperature is raised** — at a fixed
    temperature the model returns a byte-identical answer.
-5. **Re-measure with `scripts/vlm_bench.py` after touching the prompt.** Small
+6. **Re-measure with `scripts/vlm_bench.py` after touching the prompt.** Small
    edits make the empty-response state much more likely.
 
 The GPU and the llama.cpp build are fine: LLaVA-NPU runs correctly on the same
