@@ -21,7 +21,7 @@ import httpx
 
 log = logging.getLogger("aireversi.vlm")
 
-DEFAULT_BASE_URL = "http://127.0.0.1:8081"
+DEFAULT_BASE_URL = "http://127.0.0.1:9931"
 
 # --- プロンプト --------------------------------------------------------------
 #

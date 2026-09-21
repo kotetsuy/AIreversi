@@ -24,7 +24,7 @@ choice was made, and the pitfalls found along the way. For setup instructions se
         ▼                      ▼                 ▼
 ┌───────────────┐   ┌────────────────────┐   ┌──────────────────┐
 │ Chrome        │   │ Chromium           │   │ llama-server     │
-│ (human view)  │   │ (headless capture) │   │ Nemotron 3 :8081 │
+│ (human view)  │   │ (headless capture) │   │ Nemotron 3 :9931 │
 └───────────────┘   └────────────────────┘   └──────────────────┘
 ```
 

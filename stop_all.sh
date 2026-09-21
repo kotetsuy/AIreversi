@@ -14,7 +14,7 @@ set -uo pipefail   # -e は付けない: tmux が無くても後片付けを続�
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SESSION="${SESSION:-aireversi}"
 PORT="${PORT:-8000}"
-VLM_PORT="${VLM_PORT:-8081}"
+VLM_PORT="${VLM_PORT:-9931}"
 GRACEFUL_WAIT="${GRACEFUL_WAIT:-5}"
 
 stopped_something=0

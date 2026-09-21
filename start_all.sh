@@ -16,7 +16,7 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SESSION="${SESSION:-aireversi}"
 PORT="${PORT:-8000}"
-VLM_PORT="${VLM_PORT:-8081}"
+VLM_PORT="${VLM_PORT:-9931}"
 HOST="${HOST:-127.0.0.1}"
 WITH_VLM=1
 OPEN_BROWSER=1

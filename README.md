@@ -16,12 +16,19 @@ design notes and measurements are in [`TECHNICAL.md`](./TECHNICAL.md).
 
 ## Environment
 
-- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 7.14
+- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 10.0
 - Python 3.12 (virtualenv via `uv`)
 - llama.cpp (`~/llama.cpp/build/bin/llama-server`) plus the Nemotron 3 Nano Omni
   GGUF and its mmproj
 
 ## Setup
+
+The llama-server endpoint defaults to `http://127.0.0.1:9931` (the game server
+uses port 8000). Use a llama.cpp HIP build linked against ROCm 10; an older
+ROCm build must be rebuilt before use. The launcher prefers
+`/opt/rocm/core-10.0`, falling back to `/opt/rocm`, and adds its `lib` directory
+to `LD_LIBRARY_PATH`. Override `ROCM_PATH`, `LLAMA_BIN`, or
+`HIP_VISIBLE_DEVICES` if your installation differs.
 
 ```bash
 uv venv --python 3.12
@@ -208,3 +215,8 @@ logs/games/20260812-142530-123456-a1b2/
   game.json      moves, Player A's search stats, Player B's answers, retries, fallbacks
   turn-003.png   the image Player B actually saw for that move
 ```
+
+## License
+
+This project's code is licensed under the [Apache License 2.0](./LICENSE).
+External dependencies and model weights remain under their respective licenses.

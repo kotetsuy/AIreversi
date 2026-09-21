@@ -163,7 +163,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--positions", type=int, default=6)
     ap.add_argument("--game-url", default="http://127.0.0.1:8000/")
-    ap.add_argument("--vlm-url", default="http://127.0.0.1:8081")
+    ap.add_argument("--vlm-url", default="http://127.0.0.1:9931")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--scale", type=float, default=2.0,
                     help="撮影時の表示倍率（盤面の解像度。誤読対策の検証用）")

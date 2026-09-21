@@ -15,12 +15,18 @@ English version: [`README.md`](./README.md).
 
 ## 動作環境
 
-- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 7.14
+- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 10.0
 - Python 3.12（`uv` で venv を作る）
 - llama.cpp（`~/llama.cpp/build/bin/llama-server`）と
   Nemotron 3 Nano Omni の GGUF ＋ mmproj
 
 ## セットアップ
+
+llama-server の既定の接続先は `http://127.0.0.1:9931` です（ゲームサーバは8000番）。
+llama.cpp は ROCm 10 にリンクした HIP ビルドを使用してください。旧ROCm向けの
+ビルドは再ビルドが必要です。起動スクリプトは `/opt/rocm/core-10.0` を優先し、
+存在しなければ `/opt/rocm` を使い、その `lib` を `LD_LIBRARY_PATH` に追加します。
+別の配置では `ROCM_PATH`、`LLAMA_BIN`、`HIP_VISIBLE_DEVICES` を指定できます。
 
 ```bash
 uv venv --python 3.12
@@ -197,3 +203,8 @@ logs/games/20260812-142530-123456-a1b2/
   game.json      棋譜・Player Aの探索内容・VLMの応答とリトライ・フォールバック発動
   turn-003.png   その手で VLM が実際に見た画像
 ```
+
+## ライセンス
+
+本プロジェクトのコードは [Apache License 2.0](./LICENSE) で提供します。
+外部依存ライブラリおよびモデルの重みには、それぞれのライセンスが適用されます。

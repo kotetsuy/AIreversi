@@ -8,7 +8,7 @@
    * 却下理由の内訳（形式エラー / 非合法手）
 を集計する。リトライ上限を複数指定すると、その比較表を出す。
 
-ゲームサーバ（既定 :8000）と llama-server（既定 :8081）を先に起動しておくこと。
+ゲームサーバ（既定 :8000）と llama-server（既定 :9931）を先に起動しておくこと。
 """
 
 from __future__ import annotations
@@ -139,7 +139,7 @@ def main() -> None:
     ap.add_argument("--positions", type=int, default=12)
     ap.add_argument("--retries", type=int, nargs="+", default=[3])
     ap.add_argument("--game-url", default="http://127.0.0.1:8000/")
-    ap.add_argument("--vlm-url", default="http://127.0.0.1:8081")
+    ap.add_argument("--vlm-url", default="http://127.0.0.1:9931")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--disclose", action="store_true",
                     help="合法手一覧をプロンプトで開示する（仕様 4.3 の前提を外す）")

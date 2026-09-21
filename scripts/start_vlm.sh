@@ -24,7 +24,7 @@ set -euo pipefail
 LLAMA_BIN="${LLAMA_BIN:-$HOME/llama.cpp/build/bin/llama-server}"
 VLM_MODEL="${VLM_MODEL:-$HOME/nemotron-3/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-Q4_K_XL.gguf}"
 VLM_MMPROJ="${VLM_MMPROJ:-$HOME/nemotron-3/mmproj-F16.gguf}"
-PORT="${VLM_PORT:-8081}"
+PORT="${VLM_PORT:-9931}"
 CTX="${VLM_CTX:-8192}"
 LOG="${VLM_LOG:-/tmp/aireversi-vlm.log}"
 
@@ -33,7 +33,17 @@ for f in "$LLAMA_BIN" "$VLM_MODEL" "$VLM_MMPROJ"; do
 done
 
 unset HSA_OVERRIDE_GFX_VERSION
-export ROCM_PATH=/opt/rocm HIP_VISIBLE_DEVICES=0
+# ROCm 10 の分割インストールを優先。別の配置は ROCM_PATH で指定できる。
+if [[ -z "${ROCM_PATH:-}" ]]; then
+    if [[ -d /opt/rocm/core-10.0 ]]; then
+        ROCM_PATH=/opt/rocm/core-10.0
+    else
+        ROCM_PATH=/opt/rocm
+    fi
+fi
+export ROCM_PATH
+export HIP_VISIBLE_DEVICES="${HIP_VISIBLE_DEVICES:-0}"
+export LD_LIBRARY_PATH="$ROCM_PATH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 cmd=("$LLAMA_BIN" -m "$VLM_MODEL" --mmproj "$VLM_MMPROJ"
      -c "$CTX" -ngl 99 --port "$PORT" --host 127.0.0.1
