@@ -16,7 +16,7 @@ design notes and measurements are in [`TECHNICAL.md`](./TECHNICAL.md).
 
 ## Environment
 
-- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 10.0
+- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 10.2
 - Python 3.12 (virtualenv via `uv`)
 - llama.cpp (`~/llama.cpp/build/bin/llama-server`) plus the Nemotron 3 Nano Omni
   GGUF and its mmproj
@@ -24,9 +24,9 @@ design notes and measurements are in [`TECHNICAL.md`](./TECHNICAL.md).
 ## Setup
 
 The llama-server endpoint defaults to `http://127.0.0.1:9931` (the game server
-uses port 8000). Use a llama.cpp HIP build linked against ROCm 10; an older
-ROCm build must be rebuilt before use. The launcher prefers
-`/opt/rocm/core-10.0`, falling back to `/opt/rocm`, and adds its `lib` directory
+uses port 8000). Use a llama.cpp HIP build linked against the selected ROCm
+version; rebuild it if needed. The launcher prefers `/opt/rocm/core-10.2`,
+falling back to `/opt/rocm/core-10.0` and then `/opt/rocm`, and adds its `lib` directory
 to `LD_LIBRARY_PATH`. Override `ROCM_PATH`, `LLAMA_BIN`, or
 `HIP_VISIBLE_DEVICES` if your installation differs.
 

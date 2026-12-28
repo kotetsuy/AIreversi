@@ -15,7 +15,7 @@ English version: [`README.md`](./README.md).
 
 ## 動作環境
 
-- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 10.0
+- Ubuntu 26.04 / Ryzen AI MAX+ 395 (Radeon 8060S, gfx1151) / ROCm 10.2
 - Python 3.12（`uv` で venv を作る）
 - llama.cpp（`~/llama.cpp/build/bin/llama-server`）と
   Nemotron 3 Nano Omni の GGUF ＋ mmproj
@@ -23,9 +23,10 @@ English version: [`README.md`](./README.md).
 ## セットアップ
 
 llama-server の既定の接続先は `http://127.0.0.1:9931` です（ゲームサーバは8000番）。
-llama.cpp は ROCm 10 にリンクした HIP ビルドを使用してください。旧ROCm向けの
-ビルドは再ビルドが必要です。起動スクリプトは `/opt/rocm/core-10.0` を優先し、
-存在しなければ `/opt/rocm` を使い、その `lib` を `LD_LIBRARY_PATH` に追加します。
+llama.cpp は選択した ROCm バージョンにリンクした HIP ビルドを使用し、必要に応じて
+再ビルドしてください。起動スクリプトは `/opt/rocm/core-10.2` を優先し、
+存在しなければ `/opt/rocm/core-10.0`、次に `/opt/rocm` を使い、その `lib` を
+`LD_LIBRARY_PATH` に追加します。
 別の配置では `ROCM_PATH`、`LLAMA_BIN`、`HIP_VISIBLE_DEVICES` を指定できます。
 
 ```bash

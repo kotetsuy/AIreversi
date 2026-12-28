@@ -33,9 +33,11 @@ for f in "$LLAMA_BIN" "$VLM_MODEL" "$VLM_MMPROJ"; do
 done
 
 unset HSA_OVERRIDE_GFX_VERSION
-# ROCm 10 の分割インストールを優先。別の配置は ROCM_PATH で指定できる。
+# ROCm 10.2 の分割インストールを優先。別の配置は ROCM_PATH で指定できる。
 if [[ -z "${ROCM_PATH:-}" ]]; then
-    if [[ -d /opt/rocm/core-10.0 ]]; then
+    if [[ -d /opt/rocm/core-10.2 ]]; then
+        ROCM_PATH=/opt/rocm/core-10.2
+    elif [[ -d /opt/rocm/core-10.0 ]]; then
         ROCM_PATH=/opt/rocm/core-10.0
     else
         ROCM_PATH=/opt/rocm
